@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import { createHashRouter, Outlet, RouterProvider } from 'react-router-dom';
 import { Product } from '@/pages/product/product';
 import { AppRoute } from '@/const/const-navigate';
 import { Catalog } from '@/pages/catalog/catalog';
@@ -16,7 +16,7 @@ function Layout() {
 }
 
 function Router() {
-  const router = createBrowserRouter([
+  const router = createHashRouter([
     {
       element: <Layout />,
       errorElement: <Page404 />,

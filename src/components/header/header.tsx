@@ -1,3 +1,4 @@
+import { isDemo } from '../../services/demo-storage';
 import { BemClass, DefaultParam } from '@/const/const';
 import { Logo } from './logo';
 import { HeaderNav } from './header-nav';
@@ -13,25 +14,28 @@ function HeaderComponent() {
   const totalQuantity = useAppSelector(getTotalQuantity);
 
   return (
-    <header className="header" id="header">
-      <div className="container">
-        <Logo bemBlock={BemClass.Header} />
-        <HeaderNav />
-        <Search />
-        <Link
-          className="header__basket-link"
-          data-testid="basket-link"
-          to={AppRoute.Card}
-        >
-          <BasketIcon />
-          {totalQuantity !== DefaultParam.ZeroValue && (
-            <span className="header__basket-count" data-testid="basket-count">
-              {totalQuantity}
-            </span>
-          )}
-        </Link>
-      </div>
-    </header>
+    <>
+      {isDemo && <aside className="container"><p>Учебная демонстрация. Заказы не отправляются, отзывы и корзина сохраняются в этом браузере. Промокод: camera10.</p></aside>}
+      <header className="header" id="header">
+        <div className="container">
+          <Logo bemBlock={BemClass.Header} />
+          <HeaderNav />
+          <Search />
+          <Link
+            className="header__basket-link"
+            data-testid="basket-link"
+            to={AppRoute.Card}
+          >
+            <BasketIcon />
+            {totalQuantity !== DefaultParam.ZeroValue && (
+              <span className="header__basket-count" data-testid="basket-count">
+                {totalQuantity}
+              </span>
+            )}
+          </Link>
+        </div>
+      </header>
+    </>
   );
 }
 

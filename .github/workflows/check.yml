@@ -1,0 +1,74 @@
+name: Project check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --run --threads false
+      - run: npm run build
+      - name: Upload website
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  cleanup:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      deployments: write
+    steps:
+      - name: Delete obsolete demo deployments
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/deployments"
+          deployments=$(gh api --method GET "$endpoint" -f environment=github-pages --paginate --slurp)
+          current=$(jq -r --arg sha "$GITHUB_SHA" '[.[][] | select(.sha == $sha)] | max_by(.id) | .id // empty' <<< "$deployments")
+          test -n "$current"
+          state=$(gh api "$endpoint/$current/statuses" --jq '.[0].state')
+          test "$state" = success
+          ids=$(jq -r --argjson current "$current" '.[][] | select(.id < $current) | .id' <<< "$deployments")
+          for id in $ids; do
+            gh api "$endpoint/$id/statuses" --method POST -f state=inactive > /dev/null
+            gh api "$endpoint/$id" --method DELETE
+          done

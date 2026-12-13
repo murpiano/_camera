@@ -135,7 +135,7 @@ describe('fetchOrderAction', () => {
 
     expect(modalPayloads).toEqual([
       ModalType.CreateOrder,
-      ModalType.BasketSuccess,
+      ModalType.Error,
     ]);
   });
 

@@ -1,0 +1,3 @@
+# The public demo is deployed by GitHub Pages.
+[build]
+  ignore = "exit 0"
