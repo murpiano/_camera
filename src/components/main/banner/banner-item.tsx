@@ -21,7 +21,7 @@ export function BannerItem({ camera }: BannerItemProps) {
       <picture>
         <source
           type="image/webp"
-          srcSet={`${previewImgWebp}, ${previewImgWebp2x}`}
+          srcSet={`${previewImgWebp} 1x, ${previewImgWebp2x} 2x`}
         />
         <img
           src={previewImg}
