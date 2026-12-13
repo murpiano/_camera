@@ -38,13 +38,13 @@ function ProductImgComponent({
       <picture>
         <source
           type="image/webp"
-          srcSet={`../${previewImgWebp}, ../${previewImgWebp2x}`}
+          srcSet={`${previewImgWebp} 1x, ${previewImgWebp2x} 2x`}
         />
         <img
-          src={`../${previewImg}`}
-          srcSet={`../${previewImg2x}`}
-          width={`../${correctImgSize.imgWidth}`}
-          height={`../${correctImgSize.imgHeight}`}
+          src={previewImg}
+          srcSet={`${previewImg2x} 2x`}
+          width={correctImgSize.imgWidth}
+          height={correctImgSize.imgHeight}
           alt={name}
         />
       </picture>
