@@ -37,10 +37,10 @@ export function ProductDetail({ camera }: ProductDetailProps) {
         <div className="container">
           <ProductImg
             bemClass={BemClass.Product}
-            previewImgWebp={`/${previewImgWebp}`}
-            previewImgWebp2x={`/${previewImgWebp2x}`}
-            previewImg={`/${previewImg}`}
-            previewImg2x={`/${previewImg2x}`}
+            previewImgWebp={previewImgWebp}
+            previewImgWebp2x={previewImgWebp2x}
+            previewImg={previewImg}
+            previewImg2x={previewImg2x}
             name={name}
           />
           <div className="product__content">

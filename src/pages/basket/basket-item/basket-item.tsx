@@ -49,10 +49,10 @@ export function BasketItem({ camera }: BasketItemProps) {
     <li className="basket-item">
       <ProductImg
         bemClass={BemClass.BasketItem}
-        previewImgWebp={`/${previewImgWebp}`}
-        previewImgWebp2x={`/${previewImgWebp2x}`}
-        previewImg={`/${previewImg}`}
-        previewImg2x={`/${previewImg2x}`}
+        previewImgWebp={previewImgWebp}
+        previewImgWebp2x={previewImgWebp2x}
+        previewImg={previewImg}
+        previewImg2x={previewImg2x}
         name={name}
       />
       <BasketItemDescription
