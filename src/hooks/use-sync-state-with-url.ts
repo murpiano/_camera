@@ -5,13 +5,12 @@ import {
   FILTER_AND_SORT_PARAM,
   FilterAndSortParam
 } from '@/const/filter-const';
-import { DefaultParam } from '@/const/const';
 
 const useSyncStateWithUrl = (
   initialFilters: FiltersType,
   initialSorting: SortingType
 ) => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [filters, setFilters] = useState<FiltersType>(() => {
     const params = Object.fromEntries(searchParams.entries());
     return {
@@ -34,7 +33,7 @@ const useSyncStateWithUrl = (
   });
 
   useEffect(() => {
-    const newParams = new URLSearchParams(window.location.search);
+    const newParams = new URLSearchParams(searchParams);
 
     FILTER_AND_SORT_PARAM.forEach((param) => {
       newParams.delete(param);
@@ -59,11 +58,10 @@ const useSyncStateWithUrl = (
     newParams.set(FilterAndSortParam.SortType, sorting.type);
     newParams.set(FilterAndSortParam.SortOrder, sorting.order);
 
-    const newUrl = `?${newParams.toString()}`;
-    if (window.location.search !== newUrl) {
-      window.history.replaceState(null, DefaultParam.EmptyString, newUrl);
+    if (searchParams.toString() !== newParams.toString()) {
+      setSearchParams(newParams, { replace: true });
     }
-  }, [filters, sorting]);
+  }, [filters, sorting, searchParams, setSearchParams]);
 
   return { filters, setFilters, sorting, setSorting };
 };

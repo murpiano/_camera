@@ -1,3 +1,4 @@
+import { isDemo } from '../../services/demo-storage';
 import { DefaultParam, ModalTitle, ServiceParam } from '@/const/const';
 import { ActiveButton } from '../main/buttons/active-button';
 import { ActiveButtonName, ButtonBemClass } from '@/const/const-button';
@@ -16,7 +17,8 @@ export function BasketSuccessComponent(
   const navigate = useNavigate();
   const orderError = useAppSelector(getOrderError);
   const isOrderError = orderError.length !== DefaultParam.ZeroValue;
-  const title = isOrderError ? ModalTitle.Error : ModalTitle.BasketSuccess;
+  const successTitle = isDemo ? 'Учебный заказ сохранён в браузере' : ModalTitle.BasketSuccess;
+  const title = isOrderError ? ModalTitle.Error : successTitle;
   const handleShoppingButtonClick = () => {
     navigate(AppRoute.Main);
     dispatch(closeModal());

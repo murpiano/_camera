@@ -115,10 +115,12 @@ const fetchOrderAction = appCreateAsyncThunk<void, undefined>(
       []
     );
     const coupon = state[SliceName.Order].coupon?.name || null;
+    let succeeded = false;
     try {
       dispatch(openModal(ModalType.CreateOrder));
       await api.post<OrderType>(APIRoute.Orders, { camerasIds, coupon });
       dispatch(resetOrderState());
+      succeeded = true;
     } catch (error) {
       const errorMessage = (error as AxiosError).message;
       setTimeout(
@@ -128,7 +130,7 @@ const fetchOrderAction = appCreateAsyncThunk<void, undefined>(
       throw error;
     } finally {
       setTimeout(() => {
-        dispatch(openModal(ModalType.BasketSuccess));
+        dispatch(openModal(succeeded ? ModalType.BasketSuccess : ModalType.Error));
         dispatch(setRequestStatus(RequestStatus.Idle));
       }, ServiceParam.RequestTimeout);
     }

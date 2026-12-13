@@ -27,17 +27,17 @@ function usePagination(
     if (JSON.stringify(prevFiltersRef.current) !== JSON.stringify(filters)) {
       if (currentPage !== String(DefaultParam.PageNumberOne)) {
         setSearchParams(
-          { [urlId]: String(DefaultParam.PageNumberOne) },
+          { ...Object.fromEntries(searchParams), [urlId]: String(DefaultParam.PageNumberOne) },
           { replace: true }
         );
       }
       prevFiltersRef.current = filters;
     }
-  }, [filters, currentPage, urlId, setSearchParams]);
+  }, [filters, currentPage, urlId, setSearchParams, searchParams]);
 
   const goToPage = (pageName: string) => {
     const currentPageNum = Number(currentPage);
-    const newParams = new URLSearchParams(window.location.search);
+    const newParams = new URLSearchParams(searchParams);
 
     if (pageName === PaginationButton.Back) {
       const newPage = Math.max(
