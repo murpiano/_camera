@@ -71,7 +71,7 @@ export function NewReviewComponent(
     reviewValidation(updateReview, reviewErrors, setReviewErrors);
   };
 
-  const handleSubmit = (e: React.MouseEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validation = reviewValidation(review, reviewErrors, setReviewErrors);
     if (validation && cameraId !== null) {
@@ -92,7 +92,7 @@ export function NewReviewComponent(
     <>
       <p className="title title--h4">{ModalTitle.NewReview}</p>
       <div className="form-review">
-        <form method="post">
+        <form method="post" onSubmit={handleSubmit}>
           <div className="form-review__rate">
             <RatingCount
               value={review.rate}
@@ -114,7 +114,6 @@ export function NewReviewComponent(
             className={ButtonBemClass.Review}
             type={ButtonType.Submit}
             text={ActiveButtonName.Review}
-            onClick={handleSubmit}
           />
         </form>
       </div>
