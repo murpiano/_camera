@@ -1,49 +1,51 @@
 # New View
 
-<img src="docs/screenshot.jpg" width="100%" alt="New View learning project in the browser">
+Русский&emsp;[English](README.en.md)
+
+<img src="docs/screenshot.jpg" width="100%" alt="New View – учебный проект в браузере">
 
 ---
 
-New View is an HTML Academy training project for the browser: browse cameras, compare their details, and try a shopping cart with discounts and sample orders. Kept in my portfolio as an example of my early web development work.
+New View – учебный проект HTML Academy для браузера: каталог камер, сравнение характеристик и корзина со скидками и пробными заказами. Сохранён в портфолио как пример моих первых работ в веб-разработке.
 
 [![CI](https://github.com/murpiano/_camera/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_camera/actions/workflows/check.yml)
 
-[Demo](https://murpiano.github.io/_camera/)
+[Демонстрация](https://murpiano.github.io/_camera/)
 
-[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+[Возможности](#возможности)&emsp;[Как это работает](#как-это-работает)&emsp;[Установка](#установка)&emsp;[Проверка](#проверка)&emsp;[Ограничения](#ограничения)
 
-## What you can do
+## Возможности
 
-- Filter cameras by price, category, type, and level; sort and page through the catalogue.
-- Search by name, open product details, and browse similar cameras.
-- Add cameras to the cart, change quantities, and apply a demonstration promo code.
-- Submit a local review or sample order; the cart and reviews persist in the browser.
+- Фильтры по цене, категории, типу и уровню; сортировка и страницы каталога.
+- Поиск по названию, характеристики товара и похожие камеры.
+- Корзина с изменением количества и демонстрационными промокодами.
+- Локальные отзывы и пробные заказы; корзина и отзывы сохраняются в браузере.
 
-## How it works
+## Как это работает
 
-### Learning background
+### Учебный контекст
 
-This is my graduation project from the HTML Academy accelerator, [production JavaScript, stage 16](https://up.htmlacademy.ru/profession/react-js/15/production-javascript/16/accelerator). I built it from February to June 2025 in three graded iterations. The assignment supplied static HTML, CSS, assets, and a UI kit; I implemented the React components, TypeScript types, Redux store, routing, API layer, and tests. The iterations were graded without a pull-request review.
+Мой выпускной проект акселератора HTML Academy, [«Производственный JavaScript», поток 16](https://up.htmlacademy.ru/profession/react-js/15/production-javascript/16/accelerator). Выполнен с февраля по июнь 2025 года в три оцениваемые итерации. В задании были предоставлены HTML, CSS, изображения и UI kit; я реализовал компоненты React, типы TypeScript, хранилище Redux, маршрутизацию, слой API и тесты. Итерации оценивались без ревью pull request.
 
-This portfolio copy retains the original assignment in `markup/`, with maintenance fixes and an independent demo. The demo builds from this repository's current `main` branch.
+В этой копии сохранено исходное задание в `markup/`, добавлены исправления и независимая демонстрация. Она собирается из текущей ветки `main` этого репозитория.
 
-### Catalogue, cart, and reviews
+### Каталог, корзина и отзывы
 
-React and TypeScript render the shop. Redux Toolkit manages cameras, orders, reviews, and modals; Axios connects the data layer. Filters, sorting, and pagination use URL parameters. Swiper powers the promotional and similar-item carousels. The local API adapter serves sample cameras with the supplied images, stores reviews and the latest sample order in browser storage, and accepts `camera10`, `camera15`, and `camera20` as demonstration discount codes.
+Магазин реализован на React и TypeScript. Redux Toolkit управляет камерами, заказами, отзывами и модальными окнами; Axios связывает приложение со слоем данных. Фильтры, сортировка и страницы каталога используют параметры URL. Swiper отвечает за карусели акций и похожих товаров. Локальный адаптер API выдаёт примерные камеры с исходными изображениями, сохраняет отзывы и последний пробный заказ в браузере и принимает промокоды `camera10`, `camera15` и `camera20`.
 
-The demonstration works without the training API. Its notice identifies the sample data. Add `?source=api` before the URL's `#` to use the original academy API instead; its availability is outside this project's control. Hash routes keep internal pages working when refreshed on GitHub Pages.
+Демонстрация работает без учебного API; уведомление на странице обозначает примерные данные. Добавьте `?source=api` перед `#` в URL, чтобы использовать исходный API академии: его доступность не зависит от этого проекта. Маршруты с хешем позволяют обновлять внутренние страницы на GitHub Pages.
 
-## Install
+## Установка
 
-### For users
+### Для пользователей
 
-[Demo](https://murpiano.github.io/_camera/)
+[Демонстрация](https://murpiano.github.io/_camera/)
 
-Open a camera or choose **Купить**, add it to the cart, and try `camera10` before submitting a sample order. The interface is in Russian. No account, payment, or real purchase is involved.
+Откройте камеру или нажмите **Купить**, добавьте её в корзину и попробуйте `camera10` перед отправкой пробного заказа. Интерфейс на русском языке. Регистрация, оплата и настоящая покупка не выполняются.
 
-### For developers
+### Для разработчиков
 
-Use Node.js 22 and npm. The existing React 18 and Vite toolchain is retained.
+Используйте Node.js 22 и npm. Сохранены исходные React 18 и инструменты сборки Vite.
 
 ```bash
 git clone https://github.com/murpiano/_camera.git
@@ -52,16 +54,16 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:5173/_camera/`. To build and preview:
+Откройте `http://localhost:5173/_camera/`. Сборка и предварительный просмотр:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production output is `dist/`.
+Результат сборки находится в `dist/`.
 
-## Testing
+## Проверка
 
 ```bash
 npm run lint
@@ -69,16 +71,16 @@ npm test -- --run --threads false
 npm run build
 ```
 
-GitHub Actions runs lint, tests, and build for pull requests and publishes successful builds from `main` to GitHub Pages. After a successful publication it removes obsolete deployment records, keeping only the current demo.
+GitHub Actions выполняет линтер, тесты и сборку для pull request и публикует успешные сборки `main` на GitHub Pages. После успешной публикации устаревшие записи развёртываний удаляются; остаётся только текущая демонстрация.
 
-The Vitest suite covers store actions, selectors, utilities, components, and the local demo adapter, including failed order requests. Browser checks cover catalogue loading, cart persistence, coupons, and sample order submission.
+Тесты Vitest проверяют действия хранилища, селекторы, утилиты, компоненты и локальный адаптер демонстрации, включая ошибки оформления заказа. В браузере проверялись загрузка каталога, сохранение корзины, промокоды и отправка пробного заказа.
 
-## Rough edges
+## Ограничения
 
-- Camera descriptions, prices, reviews, and discounts are examples. Orders stay in this browser and are not sent to a shop.
-- Informational navigation entries such as delivery and warranty remain layout placeholders that return to the catalogue.
-- Saved demo data belongs to this browser and is lost when its site storage is cleared. Storage must be enabled to save changes.
-- The original toolchain contains legacy dependencies. This is a learning project, not a production service.
+- Описания камер, цены, отзывы и скидки приведены для примера. Заказы остаются в текущем браузере и не отправляются в магазин.
+- Информационные пункты навигации, например доставка и гарантия, остаются заглушками вёрстки и возвращают в каталог.
+- Данные демонстрации хранятся в текущем браузере и удаляются при очистке данных сайта. Для сохранения хранилище должно быть разрешено.
+- Исходные инструменты содержат устаревшие зависимости. Это учебный проект.
 
 ---
 
